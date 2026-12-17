@@ -39,9 +39,12 @@ public interface ResolveWithRangeSupportStage<
     /**
      * Performs version range resolution of specified artifact defined in canonical form. Returns info about available versions.
      *
-     * @param coordinate coordinate in canonical form containing version range:
-     *                   <a href="http://maven.apache.org/enforcer/enforcer-rules/versionRanges.html">Maven doc</a>}
-     * @return Info about available versions.StrategyStage
+     * @param coordinate The coordinate in canonical form
+     *         {@code <groupId>:<artifactId>[:<packagingType>[:<classifier>]]:<versionRange>},
+     *         where {@code <versionRange>} is a
+     *         <a href="http://maven.apache.org/enforcer/enforcer-rules/versionRanges.html">Maven version range expression</a>
+     *         (e.g. {@code [1.0,2.0)}, {@code [1.0,)}). A plain version (e.g. {@code 1.0.0}) is also accepted.
+     * @return Info about available versions.
      * @throws IllegalArgumentException If no coordinate is supplied
      */
     VERSIONRANGERESULTTYPE resolveVersionRange(String coordinate) throws IllegalArgumentException;
